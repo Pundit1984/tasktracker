@@ -1,0 +1,500 @@
+﻿<!DOCTYPE html>
+<html lang="th" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="เธฃเธฐเธเธเธ•เธดเธ”เธ•เธฒเธกเธเธฒเธ เธเธญเธเธเธฒเธฃเธเธฃเธฐเธเธฒ เน€เธ—เธจเธเธฒเธฅเธเธเธฃเธ เธนเน€เธเนเธ•">
+<title>เนเธ”เธเธเธญเธฃเนเธ” | เธเธญเธเธเธฒเธฃเธเธฃเธฐเธเธฒ เน€เธ—เธจเธเธฒเธฅเธเธเธฃเธ เธนเน€เธเนเธ•</title>
+<link rel="icon" type="image/png" href="http://localhost//assets/img/logo.png">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- FullCalendar CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css">
+<!-- Chart.js (loaded via JS) -->
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<!-- Custom CSS -->
+<link rel="stylesheet" href="http://localhost//assets/css/style.css">
+</head>
+<body>
+
+<script>
+  if (localStorage.getItem('sidebar_collapsed') === '1' && window.innerWidth > 768) {
+    document.body.classList.add('sidebar-collapsed');
+  }
+</script>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- โ”€โ”€ Sidebar โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div style="width:36px;height:36px;background:var(--primary-500);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px">
+      <i class="bi bi-water"></i>
+    </div>
+    <div class="sidebar-brand-text">
+      <div class="brand-title" style="font-size:14px">เธฃเธฐเธเธเธ•เธดเธ”เธ•เธฒเธกเธเธฒเธ</div>
+      <div class="brand-sub" style="font-size:10px;opacity:.5">เธเธญเธเธเธฒเธฃเธเธฃเธฐเธเธฒ เน€เธ—เธจเธเธฒเธฅเธเธเธฃเธ เธนเน€เธเนเธ•</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">เน€เธกเธเธนเธซเธฅเธฑเธ</div>
+
+    <div class="nav-item">
+      <a href="http://localhost//index.php" class="nav-link active" title="เนเธ”เธเธเธญเธฃเนเธ”">
+        <i class="bi bi-speedometer2"></i> เนเธ”เธเธเธญเธฃเนเธ”
+      </a>
+    </div>
+
+    <div class="nav-section-label">เนเธเธฃเธเธเธฒเธฃ</div>
+
+    <div class="nav-item">
+      <a href="http://localhost//projects/list.php" class="nav-link " title="เธฃเธฒเธขเธเธฒเธฃเนเธเธฃเธเธเธฒเธฃ">
+        <i class="bi bi-kanban-fill"></i> เธฃเธฒเธขเธเธฒเธฃเนเธเธฃเธเธเธฒเธฃ
+      </a>
+    </div>
+
+    
+    <div class="nav-item">
+      <a href="http://localhost//calendar.php" class="nav-link " title="เธเธเธดเธ—เธดเธ">
+        <i class="bi bi-calendar3"></i> เธเธเธดเธ—เธดเธ
+      </a>
+    </div>
+
+    
+      </nav>
+
+    <div class="sidebar-footer">
+    <div>เธฃเธฐเธเธเธ•เธดเธ”เธ•เธฒเธกเธเธฒเธ v1.1</div>
+    <div>เธเธญเธเธเธฒเธฃเธเธฃเธฐเธเธฒ เน€เธ—เธจเธเธฒเธฅเธเธเธฃเธ เธนเน€เธเนเธ•</div>
+  </div>
+  </aside>
+
+<!-- โ”€โ”€ Main Wrapper โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<div class="main-wrapper">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="topbar-toggle" id="sidebarToggle" title="เน€เธเธดเธ”/เธเธดเธ”เน€เธกเธเธน">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <div class="topbar-breadcrumb">
+      <h1>เนเธ”เธเธเธญเธฃเนเธ”</h1>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="topbar-btn" title="เนเธเนเธเน€เธ•เธทเธญเธ">
+        <i class="bi bi-bell-fill"></i>
+      </button>
+
+      <div class="topbar-user" id="userMenuBtn">
+                <a href="http://localhost//login.php" class="btn btn-primary btn-sm" style="border-radius:20px;padding:6px 16px;font-size:14px;"><i class="bi bi-box-arrow-in-right"></i> เน€เธเนเธฒเธชเธนเนเธฃเธฐเธเธ</a>
+              </div>
+    </div>
+  </header>
+
+  
+  <!-- Page Content Wrapper -->
+  <main class="page-content">
+
+<!-- โ”€โ”€ Greeting โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<div class="dashboard-greeting fade-in-up">
+  <div class="dashboard-greeting-left">
+    <h2>เธขเธดเธเธ”เธตเธ•เนเธญเธเธฃเธฑเธ, เธเธนเนเนเธเน ๐‘</h2>
+    <p><i class="bi bi-calendar3"></i> 30 เธกเธตเธเธฒเธเธก 2569 &nbsp;|&nbsp; เธเธตเธเธเธเธฃเธฐเธกเธฒเธ“ 2568</p>
+  </div>
+  <div class="dashboard-actions">
+    <a href="http://localhost//projects/list.php" class="btn btn-secondary btn-sm">
+      <i class="bi bi-file-earmark-spreadsheet"></i> เธฃเธฒเธขเธเธฒเธ
+    </a>
+    <a href="http://localhost//projects/add.php" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-circle-fill"></i> เธเธฑเธเธ—เธถเธเนเธซเธกเน
+    </a>
+  </div>
+</div>
+
+<!-- โ”€โ”€ Hero Stat Cards (3 เนเธ) โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<div class="stats-hero-grid fade-in-up">
+
+  <!-- เนเธเธฃเธเธเธฒเธฃเธ—เธฑเนเธเธซเธกเธ” -->
+  <div class="stat-card-hero hero-green">
+    <div>
+      <div class="hero-label"><i class="bi bi-folder2-open"></i> เนเธเธฃเธเธเธฒเธฃเธ—เธฑเนเธเธซเธกเธ”</div>
+      <div class="hero-value">23</div>
+    </div>
+    <div class="hero-sub"><i class="bi bi-arrow-up-short"></i> เธเธตเธเธเธเธฃเธฐเธกเธฒเธ“ 2568</div>
+    <div class="hero-bg-icon"><i class="bi bi-folder2-open"></i></div>
+  </div>
+
+  <!-- เธเธณเธฅเธฑเธเธ”เธณเน€เธเธดเธเธเธฒเธฃ -->
+  <div class="stat-card-hero hero-coral">
+    <div>
+      <div class="hero-label"><i class="bi bi-arrow-repeat"></i> เธเธณเธฅเธฑเธเธ”เธณเน€เธเธดเธเธเธฒเธฃ</div>
+      <div class="hero-value">22</div>
+    </div>
+    <div class="hero-sub"><i class="bi bi-clock"></i> เธฃเธญเธ”เธณเน€เธเธดเธเธเธฒเธฃ 0 เธฃเธฒเธขเธเธฒเธฃ</div>
+    <div class="hero-bg-icon"><i class="bi bi-arrow-repeat"></i></div>
+  </div>
+
+  <!-- เธเธเธเธฃเธฐเธกเธฒเธ“เธฃเธงเธก -->
+  <div class="stat-card-hero hero-teal">
+    <div>
+      <div class="hero-label"><i class="bi bi-wallet2"></i> เธเธเธเธฃเธฐเธกเธฒเธ“เธฃเธงเธก</div>
+      <div class="hero-value" style="font-size:28px">15,606,500</div>
+    </div>
+    <div class="hero-sub"><i class="bi bi-cash-coin"></i> เธเธฒเธ— โ€” เนเธเนเนเธฅเนเธง 0 เธเธฒเธ—</div>
+    <div class="hero-bg-icon"><i class="bi bi-wallet2"></i></div>
+  </div>
+
+</div>
+
+<!-- โ”€โ”€ Secondary Stat Row โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<div class="stats-grid stats-grid-2 fade-in-up" style="grid-template-columns:repeat(2,1fr);max-width:500px;margin-bottom:24px">
+  <div class="stat-card stat-completed">
+    <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+    <div class="stat-info">
+      <div class="stat-label">เธ”เธณเน€เธเธดเธเธเธฒเธฃเนเธฅเนเธงเน€เธชเธฃเนเธ</div>
+      <div class="stat-value">1</div>
+    </div>
+    <div class="stat-trend trend-up"><i class="bi bi-arrow-up-short"></i> +8%</div>
+  </div>
+  <div class="stat-card stat-closed">
+    <div class="stat-icon"><i class="bi bi-x-octagon-fill"></i></div>
+    <div class="stat-info">
+      <div class="stat-label">เธเธดเธ”เน€เธฃเธทเนเธญเธ</div>
+      <div class="stat-value">0</div>
+    </div>
+    <div class="stat-trend trend-down"><i class="bi bi-arrow-down-short"></i> -2%</div>
+  </div>
+</div>
+
+<!-- โ”€โ”€ Charts Row โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:24px" class="fade-in-up">
+
+  <!-- Line Chart -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="bi bi-graph-up"></i> เนเธเธงเนเธเนเธกเธฃเธฒเธขเน€เธ”เธทเธญเธ</span>
+    </div>
+    <div class="card-body">
+      <div style="height:300px"><canvas id="monthlyChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Donut Chart -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="bi bi-pie-chart-fill"></i> เธชเธฑเธ”เธชเนเธงเธเธเธฃเธดเธกเธฒเธ“เธเธฒเธเธเธญเธเนเธ•เนเธฅเธฐเธซเธเนเธงเธขเธเธฒเธ</span>
+    </div>
+    <div class="card-body" style="padding:20px;position:relative;height:300px;display:flex;justify-content:center;">
+      <div style="position:relative;width:100%;height:100%;">
+        <canvas id="statusChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- โ”€โ”€ Budget Progress โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<div class="card mb-24 fade-in-up">
+  <div class="card-body" style="background:linear-gradient(135deg,var(--primary-700),var(--primary-900));border-radius:var(--radius-lg);padding:24px;color:#fff">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+      <div>
+        <p style="font-size:14px;opacity:.8;margin-bottom:4px"><i class="bi bi-wallet2"></i> เธเธเธเธฃเธฐเธกเธฒเธ“เธเธต 2568</p>
+        <p style="font-size:30px;font-weight:800;margin-bottom:4px">15,606,500 <span style="font-size:16px;opacity:.7">เธเธฒเธ—</span></p>
+        <p style="font-size:13px;opacity:.7">เนเธเนเนเธฅเนเธง 0 เธเธฒเธ— | เธเธเน€เธซเธฅเธทเธญ 15,606,500 เธเธฒเธ—</p>
+      </div>
+      <div style="text-align:right">
+        <!-- Glowing percentage badge -->
+        <div style="display:inline-block;padding:6px 18px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.35);border-radius:40px;backdrop-filter:blur(6px);box-shadow:0 0 20px rgba(255,255,255,.15)">
+          <span style="font-size:36px;font-weight:900;letter-spacing:-1px;line-height:1">0<span style="font-size:18px;font-weight:700">%</span></span>
+        </div>
+        <p style="font-size:13px;opacity:.7;margin-top:6px">เธญเธฑเธ•เธฃเธฒเธเธฒเธฃเนเธเนเธเธ</p>
+      </div>
+    </div>
+    <div style="margin-top:18px">
+      <div style="width:100%;height:18px;background:rgba(255,255,255,.15);border-radius:30px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)">
+        <div style="height:100%;width:0%;border-radius:30px;position:relative;overflow:hidden;
+          background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.95),rgba(255,255,255,.6));
+          background-size:200% 100%;
+          animation:flowBar 3s linear infinite;
+          box-shadow:0 0 16px rgba(255,255,255,.5),0 2px 8px rgba(255,255,255,.3);
+          transition:width 1.2s cubic-bezier(.4,0,.2,1)">
+          <span style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shimmer 2s infinite"></span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;opacity:.65">
+        <span>0%</span><span>50%</span><span>100%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- โ”€โ”€ Bottom Row โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:24px" class="fade-in-up">
+
+  <!-- Budget Detail -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="bi bi-award-fill"></i> เธเธเธเธฃเธฐเธกเธฒเธ“เนเธขเธเธฃเธฒเธขเน€เธ”เธทเธญเธ</span>
+    </div>
+    <div class="card-body" style="padding:0">
+       <div style="padding:20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:15px">
+          <div style="width:40px;height:40px;background:#FEF3C7;color:#D97706;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700">1</div>
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:14px">เธเธเธเธฃเธฐเธกเธฒเธ“เธฃเธงเธก</div>
+            <div style="font-size:12px;color:var(--gray-500)">เธเธตเธเธเธเธฃเธฐเธกเธฒเธ“ 2568</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800;color:var(--success);font-size:14px">15,606,500</div>
+            <div style="font-size:10px;color:var(--gray-400)">เธเธฒเธ—</div>
+          </div>
+       </div>
+       <div style="padding:20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:15px">
+          <div style="width:40px;height:40px;background:#E0F2FE;color:#0369A1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700">2</div>
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:14px">เนเธเนเธเนเธฒเธขเนเธฅเนเธง</div>
+            <div style="font-size:12px;color:var(--gray-500)">เธ“ เธเธฑเธเธเธธเธเธฑเธ</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800;color:var(--primary-600);font-size:14px">0</div>
+            <div style="font-size:10px;color:var(--gray-400)">เธเธฒเธ—</div>
+          </div>
+       </div>
+       <div style="padding:20px;text-align:center">
+          <a href="http://localhost//budget.php" style="font-size:13px;font-weight:600">เธ”เธนเธฃเธฒเธขเธฅเธฐเน€เธญเธตเธขเธ”เธเธเธเธฃเธฐเธกเธฒเธ“ <i class="bi bi-chevron-right"></i></a>
+       </div>
+    </div>
+  </div>
+
+  <!-- Recent Projects -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="bi bi-clock-history"></i> เธเธฑเธเธ—เธถเธเธฅเนเธฒเธชเธธเธ”</span>
+      <a href="http://localhost//projects/list.php" style="font-size:12px;font-weight:600">เธ”เธนเธ—เธฑเนเธเธซเธกเธ” <i class="bi bi-chevron-right"></i></a>
+    </div>
+    <div class="table-responsive">
+      <table class="data-table" style="font-size:13px">
+        <thead>
+          <tr>
+            <th>เธงเธฑเธเธ—เธตเน</th>
+            <th>เธเธทเนเธญเนเธเธฃเธเธเธฒเธฃ</th>
+            <th>เธซเธเนเธงเธขเธเธฒเธ</th>
+            <th class="text-right">เธเธเธเธฃเธฐเธกเธฒเธ“</th>
+          </tr>
+        </thead>
+        <tbody>
+                    <tr>
+            <td><small class="text-muted">30/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=33" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธเธฑเธ”เธเธทเนเธญเธฃเธ–เธเธฃเธฐเธเธฐเนเธเธเนเธฒ 4 เธเธฃเธฐเธ•เธน              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #FF99FF15; color: #FF99FF; border-color: #FF99FF35; box-shadow: 0 2px 4px #FF99FF10;">เธเธฒเธเธเธธเธฃเธเธฒเธฃ</span>                              <span class="division-pill" style="background-color: #4527A015; color: #4527A0; border-color: #4527A035; box-shadow: 0 2px 4px #4527A010;">เธเธนเนเธญเธณเธเธงเธขเธเธฒเธฃเธเธญเธเธเธฒเธฃเธเธฃเธฐเธเธฒ</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">1,500,000</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=34" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธชเธฃเนเธฒเธเธเธณเนเธเธเธเธฑเนเธเธ”เธดเธเนเธเธชเธนเธเธเนเธณเธ”เธดเธเธเธธเธกเธเน              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #1B5E2015; color: #1B5E20; border-color: #1B5E2035; box-shadow: 0 2px 4px #1B5E2010;">เธเธฒเธเธเธฅเธดเธ•</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">0</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=32" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธเธฑเธ”เธเธทเนเธญเน€เธเธฃเธทเนเธญเธเธเธฃเธญเธเธเนเธณ RO              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #1B5E2015; color: #1B5E20; border-color: #1B5E2035; box-shadow: 0 2px 4px #1B5E2010;">เธเธฒเธเธเธฅเธดเธ•</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">50,000</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=31" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธเนเธฒเธเธ—เธณเธฃเธฐเธเธเธเธงเธเธเธธเธกเธเนเธณเธชเธนเธเน€เธชเธตเธข 4 เธเธธเธ”              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #FF000015; color: #FF0000; border-color: #FF000035; box-shadow: 0 2px 4px #FF000010;">เธเธฒเธเธเธณเธซเธเนเธฒเธขเนเธฅเธฐเธเธฃเธดเธเธฒเธฃ</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">2,900,000</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=20" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธเธฃเธฑเธเธเธฃเธธเธเธญเธฒเธเธฒเธฃ              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #4527A015; color: #4527A0; border-color: #4527A035; box-shadow: 0 2px 4px #4527A010;">เธเธนเนเธญเธณเธเธงเธขเธเธฒเธฃเธเธญเธเธเธฒเธฃเธเธฃเธฐเธเธฒ</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">0</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=13" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธงเธฒเธเธ—เนเธญเน€เธกเธเธเธฃเธฐเธเธฒเธ–เธเธเธ•เธฃเธฑเธ เธเธญเธข 1-2              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #FF000015; color: #FF0000; border-color: #FF000035; box-shadow: 0 2px 4px #FF000010;">เธเธฒเธเธเธณเธซเธเนเธฒเธขเนเธฅเธฐเธเธฃเธดเธเธฒเธฃ</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">0</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=14" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธเธธเธ”เธฅเธญเธเธเธธเธกเธเนเธณเธชเธงเธเธซเธฅเธงเธ              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #1B5E2015; color: #1B5E20; border-color: #1B5E2035; box-shadow: 0 2px 4px #1B5E2010;">เธเธฒเธเธเธฅเธดเธ•</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">0</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=15" style="font-weight:700;color:var(--gray-800)">
+                เธเธฒเธเธเธทเนเธญเธญเธธเธเธเธฃเธ“เนเธ—เนเธญเธ–เธเธเธเธฒเธเธเธญเธ              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #FF000015; color: #FF0000; border-color: #FF000035; box-shadow: 0 2px 4px #FF000010;">เธเธฒเธเธเธณเธซเธเนเธฒเธขเนเธฅเธฐเธเธฃเธดเธเธฒเธฃ</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">0</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=17" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธงเธฒเธเธ—เนเธญเธซเธฑเธเธเธฒเธเธดเน€เธงเธจ              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #FF000015; color: #FF0000; border-color: #FF000035; box-shadow: 0 2px 4px #FF000010;">เธเธฒเธเธเธณเธซเธเนเธฒเธขเนเธฅเธฐเธเธฃเธดเธเธฒเธฃ</span>                              <span class="division-pill" style="background-color: #4527A015; color: #4527A0; border-color: #4527A035; box-shadow: 0 2px 4px #4527A010;">เธเธนเนเธญเธณเธเธงเธขเธเธฒเธฃเธเธญเธเธเธฒเธฃเธเธฃเธฐเธเธฒ</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">0</td>
+          </tr>
+                    <tr>
+            <td><small class="text-muted">27/03/26</small></td>
+            <td>
+              <a href="http://localhost//projects/view.php?id=18" style="font-weight:700;color:var(--gray-800)">
+                เนเธเธฃเธเธเธฒเธฃเธเธฑเธ”เธเธทเนเธญเน€เธเธฃเธทเนเธญเธเธชเธณเธฃเธญเธเนเธเธเนเธฒ              </a>
+            </td>
+            <td>
+                              <span class="division-pill" style="background-color: #1B5E2015; color: #1B5E20; border-color: #1B5E2035; box-shadow: 0 2px 4px #1B5E2010;">เธเธฒเธเธเธฅเธดเธ•</span>                          </td>
+            <td class="text-right" style="font-weight:700;color:var(--success)">0</td>
+          </tr>
+                  </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+// Division Proportions Donut Chart
+const divColors = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#82ca9d', '#ffc658', '#8dd1e1', '#a4de6c', '#d0ed57'];
+new Chart(document.getElementById('statusChart'), {
+  type: 'pie',
+  data: {
+    labels: ["\u0e07\u0e32\u0e19\u0e1c\u0e25\u0e34\u0e15","\u0e07\u0e32\u0e19\u0e23\u0e30\u0e1a\u0e1a\u0e04\u0e2d\u0e21\u0e1e\u0e34\u0e27\u0e40\u0e15\u0e2d\u0e23\u0e4c","\u0e07\u0e32\u0e19\u0e08\u0e33\u0e2b\u0e19\u0e48\u0e32\u0e22\u0e41\u0e25\u0e30\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23","\u0e07\u0e32\u0e19\u0e18\u0e38\u0e23\u0e01\u0e32\u0e23","\u0e1c\u0e39\u0e49\u0e2d\u0e33\u0e19\u0e27\u0e22\u0e01\u0e32\u0e23\u0e01\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30...","\u0e07\u0e32\u0e19\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e41\u0e25\u0e30\u0e1a\u0e31\u0e0d\u0e0a\u0e35","\u0e07\u0e32\u0e19\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e23\u0e32\u0e22\u0e44\u0e14\u0e49","\u0e07\u0e32\u0e19\u0e1e\u0e31\u0e2a\u0e14\u0e38"],
+    datasets: [{
+      data: [7,5,5,3,3,1,1,1],
+      backgroundColor: divColors,
+      borderWidth: 3, borderColor: '#fff',
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { family: 'Sarabun', size: 12 }, padding: 12 } } }
+  }
+});
+
+// Monthly Bar/Line Chart
+const months = ['เธก.เธ.','เธ.เธ.','เธกเธต.เธ.','เน€เธก.เธข.','เธ.เธ.','เธกเธด.เธข.','เธ.เธ.','เธช.เธ.','เธ.เธข.','เธ•.เธ.','เธ.เธข.','เธ.เธ.'];
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'เธเธณเธเธงเธเนเธเธฃเธเธเธฒเธฃ',
+      data: [0,0,23,0,0,0,0,0,0,0,0,0],
+      backgroundColor: 'rgba(33,150,243,0.1)',
+      borderColor: '#2196F3',
+      borderWidth: 4,
+      pointBackgroundColor: '#fff',
+      pointBorderColor: '#2196F3',
+      pointBorderWidth: 2,
+      pointRadius: 4,
+      tension: 0.4,
+      fill: true
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, border: { display: false }, ticks: { stepSize: 1, font: { family: 'Sarabun' } }, grid: { color: 'rgba(0,0,0,.04)', drawBorder: false } },
+      x: { border: { display: false }, ticks: { font: { family: 'Sarabun', size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+
+  </main><!-- /page-content -->
+</div><!-- /main-wrapper -->
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- โ”€โ”€ Scripts โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/locales/th.global.min.js"></script>
+<script src="http://localhost//assets/js/main.js"></script>
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/th.js"></script>
+
+<!-- Sidebar toggle wiring -->
+<script>
+(function(){
+  const toggle  = document.getElementById('sidebarToggle');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  if(toggle){
+    toggle.onclick = function(){
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle('open');
+        if(overlay) overlay.classList.toggle('show');
+      } else {
+        document.body.classList.toggle('sidebar-collapsed');
+        localStorage.setItem('sidebar_collapsed', document.body.classList.contains('sidebar-collapsed') ? '1' : '0');
+      }
+    };
+  }
+  if(overlay){
+    overlay.onclick = function(){
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+  }
+
+  // User dropdown
+  const userBtn  = document.getElementById('userMenuBtn');
+  const dropdown = document.getElementById('userDropdown');
+  if(userBtn && dropdown){
+    userBtn.onclick = function(e){
+      e.stopPropagation();
+      dropdown.classList.toggle('show');
+    };
+    document.addEventListener('click', function(){
+      dropdown.classList.remove('show');
+    });
+  }
+})();
+</script>
+</body>
+</html>
